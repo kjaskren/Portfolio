@@ -31,7 +31,7 @@ const artifacts = [
     client: 'Mighty Roots',
     title: 'Website Redesign',
     type: 'video' as const,
-    src: asset('/assets/Projects/MightyRoots/Mighty Roots Website Video.mp4'),
+    src: asset('/assets/Projects/MightyRoots/Mighty%20Roots%20Website%20Video.mp4'),
     label: 'Mighty Roots Website Redesign',
     description: "A walkthrough of the Mighty Roots website redesign concept, built to improve the festival's online presence and appeal to younger audiences.",
   },
@@ -129,7 +129,13 @@ export default function MyWork() {
 
                 {artifact.type === 'pdf' && (
                   <button
-                    onClick={() => setOpenPdf(artifact)}
+                    onClick={() => {
+                      if (window.innerWidth < 768 || /iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+                        window.open(artifact.src, '_blank', 'noopener,noreferrer')
+                      } else {
+                        setOpenPdf(artifact)
+                      }
+                    }}
                     className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-gold-dark hover:text-ink-900 transition-colors w-fit"
                   >
                     Preview Brand Kit →
