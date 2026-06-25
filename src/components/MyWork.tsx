@@ -39,7 +39,6 @@ const artifacts = [
 ]
 
 type PdfArtifact = { client: string; title: string; type: 'pdf'; src: string; label: string; description: string }
-type LinkArtifact = { client: string; title: string; type: 'link'; href: string; description: string; preview?: string }
 
 function PDFModal({ artifact, onClose }: { artifact: PdfArtifact; onClose: () => void }) {
   useEffect(() => {
