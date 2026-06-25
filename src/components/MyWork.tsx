@@ -26,6 +26,7 @@ const artifacts = [
     type: 'link' as const,
     href: 'https://kjaskren.github.io/VoxPressInc/',
     description: "A full website redesign built out as a live site — designed to better support Vox Press's goals around awareness, book sales, and reaching new readers.",
+    preview: asset('/assets/Projects/VoxPress/WebsiteScreenShot.png'),
   },
   {
     client: 'Mighty Roots',
@@ -38,6 +39,7 @@ const artifacts = [
 ]
 
 type PdfArtifact = { client: string; title: string; type: 'pdf'; src: string; label: string; description: string }
+type LinkArtifact = { client: string; title: string; type: 'link'; href: string; description: string; preview?: string }
 
 function PDFModal({ artifact, onClose }: { artifact: PdfArtifact; onClose: () => void }) {
   useEffect(() => {
@@ -153,6 +155,21 @@ export default function MyWork() {
                   </a>
                 )}
               </div>
+
+              {artifact.type === 'link' && artifact.preview && (
+                <a
+                  href={artifact.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block border-t border-ink-900/10 overflow-hidden"
+                >
+                  <img
+                    src={artifact.preview}
+                    alt="Vox Press website redesign preview"
+                    className="w-full object-cover object-top max-h-64 hover:scale-[1.02] transition-transform duration-500"
+                  />
+                </a>
+              )}
 
               {artifact.type === 'video' && (
                 <video
